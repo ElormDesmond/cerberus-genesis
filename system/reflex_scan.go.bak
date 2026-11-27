@@ -1,0 +1,68 @@
+package main
+
+import (
+	"fmt"
+	"net"
+	"os"
+	"path/filepath"
+	"sync"
+	"time"
+)
+
+func main() {
+	start := time.Now()
+	fmt.Println("--- GENESIS REFLEX SCAN: INITIALIZING ---")
+
+	var wg sync.WaitGroup
+	wg.Add(2)
+
+	// 1. Fast Port Scan (Common Ports)
+	go func() {
+		defer wg.Done()
+		commonPorts := []int{21, 22, 23, 25, 53, 80, 443, 3306, 8080}
+		for _, port := range commonPorts {
+			address := fmt.Sprintf("127.0.0.1:%d", port)
+			conn, err := net.DialTimeout("tcp", address, 100*time.Millisecond)
+			if err == nil {
+				fmt.Printf("[ALARM] Open Port Detected: %d\n", port)
+				conn.Close()
+			}
+		}
+	}()
+
+	// 2. Sensitive Permissions Check (/etc/shadow, /etc/passwd)
+	go func() {
+		defer wg.Done()
+		files := []string{"/etc/shadow", "/etc/passwd", "/root"}
+		for _, f := range files {
+			info, err := os.Stat(f)
+			if err != nil {
+				continue
+			}
+			mode := info.Mode()
+			// Check if world readable/writable
+			if mode&0007 != 0 {
+				fmt.Printf("[ALARM] Insecure Permissions: %s (%v)\n", f, mode)
+			}
+		}
+	}()
+
+	wg.Wait()
+	
+	// 3. User Home Check for sensitive files
+	home, _ := os.UserHomeDir()
+	filepath.Walk(home, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return nil
+		}
+		if info.IsDir() && (info.Name() == ".git" || info.Name() == "venv") {
+			return filepath.SkipDir
+		}
+		if info.Name() == ".env" || info.Name() == "id_rsa" {
+			fmt.Printf("[ALARM] Sensitive File Exposed: %s\n", path)
+		}
+		return nil
+	})
+
+	fmt.Printf("\n--- SCAN COMPLETE in %v ---\n", time.Since(start))
+}

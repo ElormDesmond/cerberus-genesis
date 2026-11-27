@@ -1,0 +1,37 @@
+# --- Core LLM / Agent ---
+langchain
+langchain-core
+langchain-classic
+langchain-groq
+langchain-google-genai
+langchain-openai
+
+# --- Memory (RAG) ---
+chromadb
+
+# --- Tools ---
+tavily-python
+psutil
+pyautogui
+beautifulsoup4
+lxml
+html5lib
+selenium
+webdriver-manager
+opencv-python
+numpy
+requests
+
+# --- Voice ---
+edge-tts
+SpeechRecognition
+PyAudio
+pygame
+
+# --- GUI ---
+PyQt6
+
+# --- Utils ---
+python-dotenv
+pydantic
+rich

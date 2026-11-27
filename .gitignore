@@ -1,0 +1,46 @@
+# --- Secrets (NEVER commit these) ---
+.env
+*.env
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# --- Genesis runtime logs & artifacts ---
+*.log
+*.out
+cerberus_training_raw.jsonl
+cerberus_listener.log
+
+# --- Self-state / session data ---
+genesis_self.json
+
+# --- Memory / vector store ---
+memory/chroma*/
+../cerberus_memory/
+offline_sync.jsonl
+
+# --- Go binaries & build artifacts ---
+system/sensor
+system/reflex_scan
+*.sum
+# Keep go.sum for reproducible builds (remove above line if you want it tracked)
+
+# --- Compiled Python extensions ---
+*.so
+
+# --- Screenshots / temp files ---
+/tmp/genesis_screenshot.png
+
+# --- OS / editor ---
+.DS_Store
+*.swp
+.idea/
+.vscode/
