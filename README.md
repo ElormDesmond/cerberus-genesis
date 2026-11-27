@@ -6,7 +6,7 @@ Cerberus Genesis is a fully integrated AI agent built for Linux. It has a conver
 
 ---
 
-## ✨ Features
+##  Features
 
 | Layer | What it does |
 |---|---|
@@ -22,7 +22,7 @@ Cerberus Genesis is a fully integrated AI agent built for Linux. It has a conver
 
 ---
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```
 cerberus/
@@ -63,7 +63,7 @@ cerberus/
 
 ---
 
-## 🚀 Setup
+##  Setup
 
 ### 1. Prerequisites
 
@@ -119,7 +119,7 @@ bash system/install_listener.sh
 
 ---
 
-## 🔐 Security Notes
+##  Security Notes
 
 - **Never commit your `.env` file.** It is listed in `.gitignore`.
 - The reflex scan will alert if `.env` is world-readable — intentional by design.
