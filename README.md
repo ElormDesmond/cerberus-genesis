@@ -1,6 +1,6 @@
 # Cerberus Genesis 🐺⚡
 
-> **A cyberpunk AI assistant with persistent memory, autonomous behaviour, and a neon desktop HUD.**
+> **A personal cyberpunk AI assistant with persistent memory, autonomous behavior, and a neon desktop HUD.**
 
 Cerberus Genesis is a fully integrated AI agent built for Linux. It has a conversational brain powered by LangChain (Groq / Google Gemini / local Ollama), a ChromaDB long-term memory, real-time system monitoring via a Go sensor daemon, voice I/O (edge-TTS + SpeechRecognition), and a PyQt6 neon-cyberdeck desktop overlay.
 
